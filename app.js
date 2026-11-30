@@ -142,7 +142,7 @@ const TRAINING_BLOCKS = [
 const CARDIO_SESSIONS = [
   { id: "c1", title: "Cardio 1: Tempo", subtitle: "Ritmo sostenido moderado-alto, 30-45 min" },
   { id: "c2", title: "Cardio 2: Intervalos", subtitle: "Cambios de ritmo cortos de alta intensidad" },
-  { id: "c3", title: "Cardio 3: Intervalos", subtitle: "Segunda sesión de intervalos de la semana" },
+  { id: "c3", title: "Cardio 3: Tempo", subtitle: "Segunda sesión de tempo de la semana" },
   { id: "c4", title: "Cardio 4: Protocolo 4x4", subtitle: "4 min esfuerzo máximo + 3 min suave x 4 rondas" }
 ];
 
