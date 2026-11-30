@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HR12 + Cardio Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- CABECERA Y BARRA DE PROGRESO -->
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <span id="cycle-badge" class="badge">Bloque 1 de 8</span>
+        <h1 id="week-title">Semana 5 HR (Fuerza)</h1>
+      </div>
+      <span id="progress-percent" class="percent-text">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div id="progress-bar-fill" class="progress-bar-fill"></div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL (VISTAS) -->
+  <main id="app-content" class="app-content">
+    
+    <!-- VISTA 1: ESTA SEMANA -->
+    <section id="view-week" class="view active">
+      <div class="section-header">
+        <h2>🏋️‍♀️ Fuerza (HR12WEEK 5.0)</h2>
+        <span id="strength-count" class="counter">0/5</span>
+      </div>
+      <div id="strength-list" class="card-list"></div>
+
+      <div class="section-header mt-lg">
+        <h2>🚴‍♂️ Cardio Bici Estática</h2>
+        <span id="cardio-count" class="counter">0/4</span>
+      </div>
+      <div id="cardio-list" class="card-list"></div>
+
+      <button id="btn-complete-week" class="btn-primary-large mt-lg">
+        ✅ Completar Semana y Avanzar
+      </button>
+    </section>
+
+    <!-- VISTA 2: PLAN COMPLETO (8 SEMANAS) -->
+    <section id="view-plan" class="view">
+      <div class="section-header">
+        <h2>🗓️ Ciclo Intercalado (8 Bloques)</h2>
+      </div>
+      <p class="helper-text">Toca cualquier bloque para activarlo manualmente.</p>
+      <div id="plan-list" class="card-list"></div>
+    </section>
+
+    <!-- VISTA 3: AJUSTES / BACKUP -->
+    <section id="view-settings" class="view">
+      <div class="section-header">
+        <h2>⚙️ Gestión y Respaldo</h2>
+      </div>
+
+      <div class="settings-card">
+        <h3>Control de Semana</h3>
+        <button id="btn-reset-week" class="btn-secondary">🔄 Reiniciar semana actual</button>
+        <button id="btn-next-week" class="btn-secondary mt-sm">⏭️ Pasar a la siguiente semana</button>
+      </div>
+
+      <div class="settings-card mt-md">
+        <h3>Copia de Seguridad (JSON)</h3>
+        <p class="helper-text">Exporta tu progreso y enlaces personalizados o restaura un archivo previo.</p>
+        <button id="btn-export" class="btn-secondary">📤 Exportar Respaldo JSON</button>
+        <label for="input-import" class="btn-secondary file-label mt-sm">
+          📥 Importar Respaldo JSON
+        </label>
+        <input type="file" id="input-import" accept=".json" hidden />
+      </div>
+
+      <div class="settings-card mt-md">
+        <h3>Historial Completado (<span id="history-count">0</span>)</h3>
+        <ul id="history-list" class="history-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PARA EDITAR ENLACE DE YOUTUBE -->
+  <div id="url-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-workout-title">Editar enlace</h3>
+      <p class="helper-text">Pega el enlace directo de YouTube para este entrenamiento:</p>
+      <input type="url" id="modal-url-input" placeholder="https://youtu.be/..." />
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn-ghost">Cancelar</button>
+        <button id="btn-modal-save" class="btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR (3 PESTAÑAS) -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="view-week">
+      <span class="nav-icon">🔥</span>
+      <span>Esta Semana</span>
+    </button>
+    <button class="nav-btn" data-target="view-plan">
+      <span class="nav-icon">📋</span>
+      <span>Plan (8 Sem)</span>
+    </button>
+    <button class="nav-btn" data-target="view-settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
